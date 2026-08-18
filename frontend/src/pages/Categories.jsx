@@ -18,7 +18,7 @@ export default function Categories() {
     try {
       setLoading(true);
       const res = await request.get('/api/categories');
-      setCategories(res.data);
+      setCategories(res.data || []);
     } catch (err) {
       setError('Cannot fetch category data. Please check network connection.');
       console.error(err);
@@ -41,7 +41,7 @@ export default function Categories() {
       };
 
       await request.post('/api/categories', payload);
-      
+      setCategories(res.data || []);
       setIsModalOpen(false);
       setFormData({ name: '', description: '' });
       fetchCategories();

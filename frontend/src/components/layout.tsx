@@ -39,7 +39,7 @@ export default function Layout() {
             className="p-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg focus:outline-none transition-colors shrink-0 mx-auto"
             title="Toggle Sidebar"
           >
-            {isSidebarExpanded ? '◀◀' : '▶▶'}
+            {isSidebarExpanded ? '<' : '>'}
           </button>
         </div>
 
