@@ -4,6 +4,7 @@ import Login from './pages/Login';
 import Layout from './components/Layout';
 import Products from './pages/Products';
 import Categories from './pages/Categories';
+import SalesOrders from './pages/SalesOrders';
 
 function Dashboard() {
   return (
@@ -13,7 +14,13 @@ function Dashboard() {
     </div>
   );
 }
-
+const ProtectedRoute = ({ children }) => {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+  return children;
+};
 function App() {
   return (
     <BrowserRouter>
@@ -36,13 +43,16 @@ function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         
-        <Route element={<Layout />}>
+        <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/products" element={<Products />} />
           <Route path="/categories" element={<Categories />} />
+          <Route path="/salesorders" element={<SalesOrders />} />
         </Route>
 
-        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/" element={
+          localStorage.getItem('token') ? <Navigate to="/dashboard" replace /> : <Navigate to="/login" replace />
+        } />
       </Routes>
     </BrowserRouter>
   );

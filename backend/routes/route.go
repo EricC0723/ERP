@@ -34,6 +34,8 @@ func SetupRouter() *gin.Engine {
 		// product module
 		api.GET("/products", controllers.GetProducts)
 		api.POST("/products", controllers.CreateProduct)
+
+		api.POST("/sales-orders", controllers.CreateSalesOrder)
 	}
 
 	return r

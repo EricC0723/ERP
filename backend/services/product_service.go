@@ -25,3 +25,6 @@ func (s *ProductService) CreateProduct(sku, name string, categoryID uint, price,
 func (s *ProductService) GetAllProducts() ([]models.Product, error) {
 	return s.Repo.FindAllWithCategory()
 }
+func (s *ProductService) GetProductByID(id uint) (models.Product, error) {
+	return s.Repo.FindByID(id)
+}

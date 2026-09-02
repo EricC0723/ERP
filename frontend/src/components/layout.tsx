@@ -14,9 +14,9 @@ export default function Layout() {
 
   const menus = [
     { path: '/dashboard', name: 'Dashboard', icon: '🏠' },
+    { path: '/salesorders', name: 'Sales Orders', icon: '🛒' },
     { path: '/categories', name: 'Categories management', icon: '📁' },
     { path: '/products', name: 'Product management', icon: '📦' },
-
   ];
 
   return (

@@ -2,12 +2,15 @@ package models
 
 import "gorm.io/gorm"
 
-// SalesOrder defines the main transaction record for sales
 type SalesOrder struct {
 	gorm.Model
-	OrderNo     string  `gorm:"type:varchar(50);uniqueIndex;not null;comment:'Order number (e.g., SO20260813001)'"`
-	CustomerID  uint    `gorm:"comment:'Foreign key linking to Customer'"`
-	UserID      uint    `gorm:"comment:'Foreign key linking to User (Salesperson)'"`
-	TotalAmount float64 `gorm:"type:decimal(10,2);comment:'Total order amount'"`
-	Status      string  `gorm:"type:varchar(20);default:'pending';comment:'Status: pending, paid, shipped'"`
+	OrderNumber  string  `json:"order_number" gorm:"type:varchar(50);uniqueIndex;not null;comment:'Unique order ID'"`
+	CustomerName string  `json:"customer_name" gorm:"type:varchar(100);not null;comment:'Customer or Client Name'"`
+	TotalAmount  float64 `json:"total_amount" gorm:"type:decimal(12,2);not null;default:0;comment:'Total order amount'"`
+	Status       string  `json:"status" gorm:"type:varchar(20);not null;default:'pending';comment:'pending, completed, cancelled'"`
+
+	UserID uint `json:"user_id" gorm:"comment:'Foreign key linking to User who created the order'"`
+	User   User `json:"user" gorm:"foreignKey:UserID"`
+
+	Items []SalesOrderItems `json:"items" gorm:"foreignKey:OrderID;constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
 }

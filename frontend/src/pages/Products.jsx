@@ -180,7 +180,7 @@ export default function Products() {
                       {product.category?.Name || 'Uncategorized'}
                     </td>
                     <td className="py-3 px-4 font-medium text-green-600">
-                      ¥ {product.price?.toFixed(2)}
+                      RM {product.price?.toFixed(2)}
                     </td>
                     <td className="py-3 px-4">
                       <span className={`px-2 py-1 rounded-full text-xs font-medium ${

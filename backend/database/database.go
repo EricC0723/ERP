@@ -28,6 +28,7 @@ func ConnectDB(cfg *config.Config) {
 		&models.Customer{},
 		&models.Supplier{},
 		&models.SalesOrder{},
+		&models.SalesOrderItems{},
 		&models.PurchaseOrder{},
 	)
 	if err != nil {

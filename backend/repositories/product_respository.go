@@ -17,3 +17,9 @@ func (r *ProductRepository) FindAllWithCategory() ([]models.Product, error) {
 	err := database.DB.Preload("Category").Find(&products).Error
 	return products, err
 }
+
+func (r *ProductRepository) FindByID(id uint) (models.Product, error) {
+	var product models.Product
+	err := database.DB.First(&product, id).Error
+	return product, err
+}
