@@ -94,6 +94,7 @@ export default function Products() {
       
     const matchesCategory = 
       selectedFilterCategory === '' || 
+      product.category_id?.toString() === selectedFilterCategory || 
       product.CategoryID?.toString() === selectedFilterCategory;
 
     return matchesSearch && matchesCategory;

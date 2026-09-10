@@ -17,7 +17,7 @@ func main() {
 	appConfig := config.LoadConfig()
 	database.ConnectDB(appConfig)
 	r := routes.SetupRouter()
-
+	routes.SetupAgentRoutes(r)
 	log.Println("Server is running on port :8080...")
 	if err := r.Run(":8080"); err != nil {
 		log.Fatalf("Server failed to start: %v", err)

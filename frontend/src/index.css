@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* 你依然可以在这里写你自定义的基础样式 */
 body {
   @apply bg-slate-50 text-slate-800;
 }

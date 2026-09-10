@@ -8,20 +8,20 @@ import (
 	"github.com/Eric0723/Fire_Cracker_ERP/backend/repositories"
 )
 
-// 1. Fixed typo: SalesOrderRepository
 var salesOrderRepo = repositories.SalesOrderRespository{}
 
-// 2. Added ProductService instance so we can call GetProductByID cleanly
 var productServiceForOrder = ProductService{}
 
-type SalesOrderService struct{}
+type SalesOrderService struct {
+	Repo repositories.SalesOrderRespository
+}
 
 type OrderItemInput struct {
 	ProductID uint
 	Quantity  int
 }
 
-func (s *SalesOrderService) CreateSalesOrder(customerName string, itemsInput []OrderItemInput) (*models.SalesOrder, error) {
+func (s *SalesOrderService) CreateSalesOrder(userID uint, customerName string, itemsInput []OrderItemInput) (*models.SalesOrder, error) {
 	if len(itemsInput) == 0 {
 		return nil, fmt.Errorf("order must contain at least one item")
 	}
@@ -57,6 +57,7 @@ func (s *SalesOrderService) CreateSalesOrder(customerName string, itemsInput []O
 		CustomerName: customerName,
 		TotalAmount:  totalAmount,
 		Status:       "pending",
+		UserID:       userID,
 		Items:        orderItems,
 	}
 
@@ -66,4 +67,7 @@ func (s *SalesOrderService) CreateSalesOrder(customerName string, itemsInput []O
 	}
 
 	return order, nil
+}
+func (s *SalesOrderService) GetAllSalesOrders() ([]models.SalesOrder, error) {
+	return s.Repo.FindAll()
 }

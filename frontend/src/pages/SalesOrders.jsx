@@ -16,17 +16,19 @@ export default function SalesOrders() {
   ]);
 
   // We will fetch products for the dropdown, and orders for the table
-  const fetchData = async () => {
+const fetchData = async () => {
     try {
       setLoading(true);
+
       const productsRes = await request.get('/api/products');
       setProducts(productsRes.data || []);
       
-      // Note: We will build this GET API in the backend next!
-      // const ordersRes = await request.get('/api/sales-orders');
-      // setOrders(ordersRes.data || []);
+      const ordersRes = await request.get('/api/sales-orders');
+      setOrders(ordersRes.data || []);
+
     } catch (err) {
       console.error(err);
+      toast.error('Failed to fetch data');
     } finally {
       setLoading(false);
     }
@@ -111,7 +113,7 @@ export default function SalesOrders() {
               <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 text-sm">
                 <th className="py-3 px-4 font-semibold">Order No.</th>
                 <th className="py-3 px-4 font-semibold">Customer</th>
-                <th className="py-3 px-4 font-semibold">Total Amount</th>
+                <th className="py-3 px-4 font-semibold">Total Amount (RM)</th>
                 <th className="py-3 px-4 font-semibold">Status</th>
               </tr>
             </thead>
@@ -127,7 +129,7 @@ export default function SalesOrders() {
                   <tr key={order.ID} className="border-b border-slate-100 hover:bg-slate-50">
                     <td className="py-3 px-4 font-mono text-blue-600">{order.order_number}</td>
                     <td className="py-3 px-4 font-medium">{order.customer_name}</td>
-                    <td className="py-3 px-4 text-green-600 font-medium">¥ {order.total_amount?.toFixed(2)}</td>
+                    <td className="py-3 px-4 text-green-600 font-medium">{order.total_amount?.toFixed(2)}</td>
                     <td className="py-3 px-4">
                       <span className="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium uppercase tracking-wider">
                         {order.status}

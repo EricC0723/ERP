@@ -32,24 +32,27 @@ export default function Categories() {
   }, []);
 
   const handleCreateCategory = async (e) => {
-    e.preventDefault();
-    
-    try {
-      const payload = {
-        name: formData.name,
-        description: formData.description
-      };
+  e.preventDefault();
 
-      await request.post('/api/categories', payload);
-      setCategories(res.data || []);
-      setIsModalOpen(false);
-      setFormData({ name: '', description: '' });
-      fetchCategories();
-      toast.success('Categories created successfully!');
-    } catch (err) {
-      console.error(err);
-    }
-  };
+  try {
+    const payload = {
+      name: formData.name,
+      description: formData.description
+    };
+
+    await request.post('/api/categories', payload);
+
+    setIsModalOpen(false);
+    setFormData({ name: '', description: '' });
+
+    await fetchCategories();
+
+    toast.success('Category created successfully!');
+  } catch (err) {
+    console.error(err);
+    toast.error('Failed to create category.');
+  }
+};
 
   return (
     <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-100 relative">
